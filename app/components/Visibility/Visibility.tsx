@@ -14,23 +14,24 @@ const Visibility = () => {
     return <Skeleton className="h-[12rem] w-full" />;
   }
 
+  console.log(visibility);
+
 
   const getVisibilityText = (visibility: number) => {
-    const visibilityInKm = Math.round(visibility / 1000)
-    if(visibilityInKm >2 ){
-        return "Excellent: Clear and vast view."
-    } else if(visibilityInKm > 5){
-        return "Good: Easily navigable."
+    const visibilityInKm = Math.round(visibility / 1000);
+
+    if (visibilityInKm >= 10) {
+      return "Excellent: Clear and vast view.";
+    } else if (visibilityInKm > 5) {
+      return "Good: Easily navigable.";
+    } else if (visibilityInKm > 2) {
+      return "Moderate: Some limitations.";
+    } else if (visibilityInKm <= 2) {
+      return "Poor: Unclear.";
+    } else {
+      return "Unavailable: Visibility data not available.";
     }
-     else if(visibilityInKm > 2 ){
-        return "Moderate: Some limitations."
-    
-    } else if(visibilityInKm <= 2 ){
-        return "Poor: Unclear."
-    } else{
-        return "Unavailable: Visibility data not available."
-    }
-}
+  };
 
   return (
     <div className='pt-6 px-4 h-[12rem] border rounded-lg flex flex-col gap-8 dark:bg-dark-grey shadow-sm dark:shadow-none col-span-full sm-2:col-span-1 md:col-span-1 xl:col-span-1'>
@@ -40,7 +41,7 @@ const Visibility = () => {
         </h2>
 
         <p className='pt-4 text-2xl'>
-            {Math.round(visibility / 1000)} km
+          {Math.round(visibility / 1000)} km
         </p>
       </div>
 

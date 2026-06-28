@@ -13,8 +13,14 @@ export async function GET(req: NextRequest) {
     const res = await axios.get(url);
 
     return NextResponse.json(res.data);
-  } catch (error) {
-    console.log("Error fetching latitude and longitude data");
-    return new Response("Error fetching latitude and longitude data", { status: 500 });
+  } catch (error: any) {
+    console.error(error.response?.data || error.message || error);
+
+    return NextResponse.json(
+      {
+        error: error.response?.data || error.message,
+      },
+      { status: 500 }
+    );
   }
 }

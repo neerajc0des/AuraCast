@@ -23,9 +23,16 @@ const Population = () => {
           {people} Population
         </h2>
 
-        <p className='pt-4 text-2xl'>
-          {formatNum(city.population)}
-        </p>
+        {
+          city.population!=0?
+          <p className='pt-4 text-2xl'>
+            {formatNum(city.population)}
+          </p>
+          :
+          <p className='pt-4 text-xs italic text-muted-foreground'>
+            Data not available
+          </p>
+        }
       </div>
 
       <p className='text-sm text-ellipsis overflow-x-hidden '>Latest UN population data for {city.name}</p>

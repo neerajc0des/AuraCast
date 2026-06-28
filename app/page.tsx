@@ -1,5 +1,7 @@
 
 
+"use client"
+
 import AirPollution from "./components/AirPollution/AirPollution";
 import DailyFocus from "./components/DailyForecast/DailyForecast";
 import FeelsLike from "./components/FeelsLike/FeelsLike";
@@ -16,12 +18,17 @@ import UvIndex from "./components/UvIndex/UvIndex";
 import Visibility from "./components/Visibility/Visibility";
 import Wind from "./components/Wind/Wind";
 import dynamic from 'next/dynamic';
+import { useGlobalContext } from "./context/globalContext";
+import LocationBlockedScreen from "@/components/LocationBlockScreen";
 
 const Mapbox = dynamic(() => import('./components/Mapbox/Mapbox'), {
   ssr: false, // Disable SSR for this component
 });
 
 export default function Home() {
+  const { locationBlocked } = useGlobalContext();
+
+  if (locationBlocked) return <LocationBlockedScreen />;
   return (
     <>
       <main className="mx-[1rem] lg:mx-[2rem] xl:mx-[3rem] 2xl:mx-[16rem] m-auto">
